@@ -54,7 +54,7 @@ public class AsyncConfigurationTask implements ConfigurationTask {
                 this.plugin.getLogger().warn("Configuration task threw an exception", e);
             }
             this.listener.finishCurrentTask(this.type);
-        });
+        }, this.plugin.getBootstrap().getScheduler().sync());
     }
 
     @Override

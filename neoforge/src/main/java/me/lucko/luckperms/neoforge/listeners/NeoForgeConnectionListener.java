@@ -139,13 +139,22 @@ public class NeoForgeConnectionListener extends AbstractConnectionListener {
             Component component = TranslationManager.render(Message.LOADING_STATE_ERROR.build(), player.getLanguage());
             if (this.plugin.getConfiguration().get(ConfigKeys.CANCEL_FAILED_LOGINS)) {
                 player.connection.disconnect(NeoForgeSenderFactory.toNativeText(component));
-                return;
             } else {
                 player.sendSystemMessage(NeoForgeSenderFactory.toNativeText(component));
             }
+            return;
         }
 
         this.plugin.getContextManager().signalContextUpdate(player);
+    }
+
+    @SubscribeEvent
+    public void onPlayerClone(PlayerEvent.Clone event) {
+        if (!(event.getEntity() instanceof ServerPlayer newPlayer)) {
+            return;
+        }
+
+        this.plugin.getContextManager().signalContextUpdate(newPlayer);
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
